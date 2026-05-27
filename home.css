@@ -1,0 +1,420 @@
+/* =========================
+PÁGINA COMEÇAR (CORES E ANIMAÇÕES ALINHADAS)
+========================= */
+
+.auth-container {
+  min-height: 100vh;
+  padding: 140px 8% 40px; /* Espaço para o header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card com o mesmo padrão Glassmorphism e sombra azulada da imagem da Home */
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  height: auto; /* Permite que o card se ajuste ao formulário */
+  padding: 40px;
+
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(255, 255, 255, 0.849);
+
+  /* Mesma animação flutuante da imagem principal */
+  animation: floating 5s ease-in-out infinite;
+}
+
+/* Tag superior com a mesma cor azul clara do Loader anterior */
+.auth-card .tag {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.auth-card h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.auth-card h1 span {
+  color: #c4c4c4;
+  text-shadow:
+    0 0 10px rgba(85, 85, 85, 0.8),
+    0 0 30px rgba(0, 0, 0, 0.5);
+  animation: neon 2s infinite alternate;
+}
+
+.auth-card .description {
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+/* Estrutura do Formulário e Inputs */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 1px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  transition: 0.3s ease;
+}
+
+/* Foco do input brilhando em azul #38bdf8 */
+.input-group input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.05);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+/* Alinhamento dos botões no formulário */
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Força os botões a ocuparem a largura total do card */
+.auth-buttons .primary-btn,
+.auth-buttons .secondary-btn {
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  transition: 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background: rgb(255, 255, 255);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #000000;
+  transform: translateY(-3px);
+}
+
+.primary-btn:hover {
+  background-color: #dddddd;
+  color: #02131f;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgb(179, 179, 179);
+}
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 2.2rem;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #050816;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* =========================
+NEW CINEMATIC INTRO REVEAL
+========================= */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  pointer-events: none;
+  animation: removeOverlay 0.1s forwards 3.5s;
+}
+
+.intro-curtain {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100vh;
+  background: #050816;
+  z-index: 1;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.intro-curtain.left {
+  left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  animation: slideLeft 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards 1s;
+}
+
+.intro-curtain.right {
+  right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  animation: slideRight 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards 1s;
+}
+
+/* Conteúdo central (Texto e Linha) */
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.intro-title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 12px;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  transform: translateY(20px);
+
+  /* Surge, brilha e depois desaparece antes da cortina abrir */
+  animation:
+    fadeInUp 1s ease forwards 0.3s,
+    textPulse 1s ease-in-out infinite alternate 0.5s,
+    fadeOut 0.5s ease forwards 1s;
+}
+
+.intro-line {
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+
+  /* Linha expande horizontalmente e some */
+  animation:
+    expandLine 1s ease forwards 0.5s,
+    fadeOut 0.5s ease forwards 1s;
+}
+
+/* =========================
+KEYFRAMES DA ANIMAÇÃO
+========================= */
+
+/* Revelação inicial do texto */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efeito pulsante de luz no texto */
+@keyframes textPulse {
+  from {
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.3),
+      0 0 30px rgb(10, 10, 10);
+  }
+  to {
+    text-shadow:
+      0 0 25px rgba(255, 255, 255, 0.8),
+      0 0 50px rgba(0, 0, 0, 0.6);
+    letter-spacing: 16px; /* Sutil expansão das letras */
+  }
+}
+
+/* Expansão da linha tecnológica abaixo do título */
+@keyframes expandLine {
+  to {
+    width: 250px;
+  }
+}
+
+/* Desaparecimento do texto/linha */
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Divisão e abertura das cortinas de fundo */
+@keyframes slideLeft {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideRight {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes removeOverlay {
+  to {
+    visibility: hidden;
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-title {
+    font-size: 1.8rem;
+    letter-spacing: 6px;
+  }
+  @keyframes textPulse {
+    to {
+      letter-spacing: 8px;
+    }
+  }
+}
+
+.background {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.background span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(83, 83, 83, 0.15);
+  filter: blur(80px);
+
+  animation: move 12s infinite alternate;
+}
+
+.background span:nth-child(1) {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  left: -100px;
+}
+
+.background span:nth-child(2) {
+  width: 300px;
+  height: 300px;
+  bottom: 10%;
+  right: 5%;
+  animation-duration: 18s;
+}
+
+.background span:nth-child(3) {
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 50%;
+}
+
+.background span:nth-child(4) {
+  width: 250px;
+  height: 250px;
+  top: 10%;
+  right: 30%;
+}
+
+.background span:nth-child(5) {
+  width: 180px;
+  height: 180px;
+  bottom: 5%;
+  left: 20%;
+}
+
+@keyframes move {
+  from {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  to {
+    transform: translateY(40px) translateX(30px);
+  }
+}
+
+.animated-bg {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  z-index: -2;
+
+  background: linear-gradient(
+    -55deg,
+    #000000,
+    #131313,
+    rgb(151, 151, 151),
+    #363636,
+    #1b1b1b,
+    #202020
+  );
+
+  background-size: 400% 400%;
+
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+}
